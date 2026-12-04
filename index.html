@@ -3,26 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NYPO Round 3 Sandbox</title>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      margin: 2rem;
-      background: #111827;
-      color: #f9fafb;
-    }
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      background: #2563eb;
-      font-size: 0.85rem;
-    }
-  </style>
+  <title>NYPO Round 3 Sandbox — Studio Interactive Build</title>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <span class="badge">GitHub Test v1</span>
-  <h1>NYPO Round 3 Test File</h1>
-  <p>Small test change: GitHub repository push and GitHub Pages check.</p>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span id="version-badge" class="badge">GitHub Test v1</span>
+        <span id="mode-pill" class="pill">Studio Interactive</span>
+      </div>
+      <div class="top-actions">
+        <button id="theme-toggle" class="btn btn-ghost" type="button">Toggle Accent</button>
+        <button id="inspector-toggle" class="btn btn-ghost" type="button" aria-expanded="true">Toggle Inspector</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="main-title">NYPO Round 3 Test File</h1>
+      <p id="status-readout" class="subtitle">Small test change: GitHub repository push and GitHub Pages check.</p>
+
+      <div class="controls">
+        <button id="bump-btn" class="btn btn-primary" type="button">Trigger Pulse &amp; Log</button>
+        <button id="burst-btn" class="btn btn-secondary" type="button">5x Burst</button>
+        <button id="reset-btn" class="btn btn-ghost" type="button">Reset State</button>
+      </div>
+    </section>
+
+    <section class="interactive-grid" aria-label="Interactive Controls">
+      <div class="card">
+        <label for="custom-note-input" class="card-label">Dispatch Custom Event</label>
+        <form id="note-form" class="inline-form">
+          <input
+            id="custom-note-input"
+            class="text-input"
+            type="text"
+            maxlength="80"
+            placeholder="Type a note or checkpoint tag..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary btn-sm">Send</button>
+        </form>
+        <div class="preset-row">
+          <button type="button" class="chip" data-preset="Checkpoint: layout locked">Checkpoint: layout locked</button>
+          <button type="button" class="chip" data-preset="Testing file:// &amp; Pages paths">Testing paths</button>
+          <button type="button" class="chip" data-preset="Zero secrets verified">Zero secrets</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head-row">
+          <label for="particle-slider" class="card-label">Particle Density</label>
+          <span id="density-readout" class="mono-readout">42 nodes</span>
+        </div>
+        <input id="particle-slider" class="range-input" type="range" min="12" max="110" step="2" value="42" />
+        <p class="card-hint">Drives background canvas particle count in real time.</p>
+      </div>
+    </section>
+
+    <section id="inspector-panel" class="panel">
+      <div class="panel-head">
+        <div class="panel-title-group">
+          <span>Runtime Event Log</span>
+          <span id="pulse-count" class="counter">Pulses: 0</span>
+        </div>
+        <div class="filter-group" role="group" aria-label="Log filters">
+          <input id="log-filter-input" class="filter-input" type="search" placeholder="Filter logs..." />
+          <button id="clear-log-btn" class="btn btn-ghost btn-sm" type="button">Clear Log</button>
+        </div>
+      </div>
+      <ul id="event-log" class="log-list"></ul>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
 </body>
 </html>
